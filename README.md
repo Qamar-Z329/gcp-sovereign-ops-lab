@@ -15,6 +15,9 @@ Regulated and public-sector workloads in Germany require strict data residency, 
 
 ```text
 gcp-sovereign-ops-lab/
+├── docs/
+│   ├── network_reachability_triage.md  # Layer-by-layer network & TLS/DNS debugging guide
+│   └── sovereign_and_sre_guide.md      # Sovereign context, SLOs & postmortem template
 ├── modules/
 │   ├── compute/              # Shielded Compute Engine VM without external IP
 │   ├── network/              # Custom VPC, private subnet, and IAP SSH firewall rule
@@ -26,6 +29,5 @@ gcp-sovereign-ops-lab/
 ├── main.tf                   # Root module orchestration
 ├── variables.tf              # Input variable definitions
 ├── outputs.tf                # Root outputs (VPC name, private subnet ID)
-├── terraform.tfvars          # Local environment values (gitignored)
 ├── terraform.tfvars.example  # Sample input variables template
 └── README.md                 # Project documentation & troubleshooting log

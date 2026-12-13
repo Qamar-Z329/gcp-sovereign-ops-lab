@@ -51,3 +51,22 @@ if command -v curl >/dev/null 2>&1; then
 fi
 
 echo -e "\nDone."
+echo ""
+echo "=== Network Interfaces, Routes & Listening Sockets ==="
+ip -br addr 2>/dev/null || ifconfig -a 2>/dev/null || true
+ip route 2>/dev/null || true
+ss -tulpn 2>/dev/null || netstat -tulpn 2>/dev/null || true
+
+echo ""
+echo "=== DNS & Outbound Reachability Check ==="
+if command -v dig >/dev/null 2>&1; then
+  dig +short +time=2 +tries=1 metadata.google.internal || true
+else
+  getent hosts metadata.google.internal 2>/dev/null || echo "DNS lookup tool (dig/getent) not available"
+fi
+
+if command -v curl >/dev/null 2>&1; then
+  curl -sS -m 3 -o /dev/null -w "HTTPS check (https://www.google.com) -> HTTP %{http_code} (total %{time_total}s)\n" https://www.google.com || echo "Outbound HTTPS check failed or blocked"
+else
+  echo "curl not installed"
+fi
