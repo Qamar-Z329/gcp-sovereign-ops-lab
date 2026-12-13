@@ -16,13 +16,16 @@ Regulated and public-sector workloads in Germany require strict data residency, 
 ```text
 gcp-sovereign-ops-lab/
 ├── modules/
-│   ├── compute/          # Shielded Compute Engine VM without external IP
-│   ├── network/          # Custom VPC, private subnet, and IAP SSH firewall rule
-│   └── observability/    # Cloud Monitoring alert policy for high CPU
+│   ├── compute/              # Shielded Compute Engine VM without external IP
+│   ├── network/              # Custom VPC, private subnet, and IAP SSH firewall rule
+│   └── observability/        # Cloud Monitoring alert policy for high CPU
 ├── scripts/
-│   └── health_check.sh   # Automated Linux & network triage script
-├── main.tf               # Root module orchestration
-├── variables.tf          # Input variable definitions
-├── outputs.tf            # Root outputs (VPC name, private subnet ID)
-├── terraform.tfvars      # Environment configuration values
-└── README.md             # Project documentation & troubleshooting log
+│   └── health_check.sh       # Automated Linux & network triage script
+├── sql/
+│   └── audit_and_triage_queries.sql  # SQL queries for audit, IAP access & error triage
+├── main.tf                   # Root module orchestration
+├── variables.tf              # Input variable definitions
+├── outputs.tf                # Root outputs (VPC name, private subnet ID)
+├── terraform.tfvars          # Local environment values (gitignored)
+├── terraform.tfvars.example  # Sample input variables template
+└── README.md                 # Project documentation & troubleshooting log
